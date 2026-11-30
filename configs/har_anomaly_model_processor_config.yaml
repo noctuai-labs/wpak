@@ -1,0 +1,47 @@
+smooth_exp_weight: 0.2
+uncertainty_initial_frames_percentage: 0.5
+model_sequence_length: &model_sequence_length 80
+
+classes_labels: &classes_labels
+  falling: 0
+  fighting: 1
+  running: 2
+  standing: 3
+  walking: 4
+
+anomalous_actions_numbers: &anomalous_actions_numbers
+  - 0
+  - 1
+
+initial_decreasing_anomality_multiplier: 1.0
+
+mosaic_creator:
+  mosaic_square_size: 224
+  mosaic_width_in_squares: 2
+  mosaic_height_in_squares: 2
+
+pose_estimator_image_processor:
+  weights_path: 'models_weights/trt_pose_model_weights/joined_gd_coco_cb_generated20000_epoch_95.pth'
+#  weights_path: 'models_weights/trt_pose_model_weights/pruned.pt'
+  min_person_overall_confidence: 1
+
+pose_tracker:
+  num_joints: 18
+  max_frame_dis_in_pose_sizes: 0.8
+  interpolate_empty_joints: False
+  max_not_detected_period: 20
+  model_sequence_length: *model_sequence_length
+
+sequence_model:
+  model_type: 'gwap_st_gcn'    #can be 'gwap_st_gcn' or 'st_gcn'
+#  weights_path: 'models_weights/har_sequence_anomaly_model_weights/gwap_st_gcn_mixed_data_seq_len_80_beg_zeros_prob_0.8_speedup_augm_True_cover_augm_prob_0.4_mask_augm_prob_0.4_soft_l_smoothing_0.0_epoch95.pth'
+  weights_path: 'models_weights/har_sequence_anomaly_model_weights/gwap_st_gcn_real_and_2ways_rendered_data_seq_len_80_beg_zeros_prob_0.8_speedup_augm_True_cover_augm_prob_0.4_mask_augm_prob_0.4_soft_l_smoothing_0.0_epoch60.pth'
+#  weights_path: 'models_weights/har_sequence_anomaly_model_weights/pruned_stgcn_epoch5.pth'
+  in_channels: 2
+  classes_labels: *classes_labels
+  graph_args:
+    layout: 'trt_pose'
+    strategy: 'uniform' #strategy (string): must be one of the follow candidates: uniform: Uniform Labeling, distance: Distance Partitioning, spatial: Spatial Configuration
+    max_hop: 1
+    dilation: 1
+  edge_importance_weighting: True

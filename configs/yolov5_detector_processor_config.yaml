@@ -1,0 +1,29 @@
+input_width: 608
+input_height: 352
+weights_path: 'model_weights/yolov5_v6_model_weights/yolov5s.pt'
+#weights_path: 'models_weights/yolov5_v6_model_weights/pruned_best.pt'
+conf_thres: 0.5
+iou_thres: 0.45
+classes:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 10
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 43
+  - 76
+agnostic_nms: False

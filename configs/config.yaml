@@ -1,0 +1,48 @@
+wpak:
+  wpak_version_name: 'pruned_har_test'
+  simulation_name: 'HarAnomaly'
+  wpak_version_description: ''
+  simulation_description: ''
+  wpak_inference_result_dir: 'data/FireAndSmokeWPAKOutputs/'
+
+  anomaly_thresholds:
+    fire_and_smoke_anomaly_model_processor: 0.0
+    har_anomaly_model_processor: 0.0
+    appearance_embedding_clustering_processor: 0.0
+
+frame_provider:
+  history_len: &history_len 4
+
+simulation_camera:
+#  stream_path: 'data/Walka_cam05_v001_FinalImage.0000.mp4'
+#  stream_path: 'data/Bright-Humans/No-Precipitation-Light/Cam1203-h400/Videos/Anomaly_Appearance_Fire-and-Smoke_Bright-Humans_No-Precipitation-Light_Cam1203-h400_0001.mp4'
+#  stream_path: 'data/Bright-Humans/No-Precipitation-Light/Cam1203-h400/Videos/Anomaly_Appearance_Fire-and-Smoke_Bright-Humans_No-Precipitation-Light_Cam1203-h400_0002.mp4'
+#  stream_path: 'data/Anomaly/Motion/Human/Bright-Humans/Fight/1on1/No-Precipitation-Light/Cam2232_h266/Videos/Anomaly_Motion_Human_Bright-Humans_Fight_1on1_No-Precipitation-Light_Cam2232_h266_0001.mp4'
+#  stream_path: 'data/urban_videos/fire/car3.mp4'
+#  stream_path: 'data/nature_videos/fire/posVideo10.869.avi'
+#  stream_path: 'data/Anomaly/Motion/Human/Bright-Humans/Fight/1on1/No-Precipitation-Light/Cam2232_h266/Videos/Anomaly_Motion_Human_Bright-Humans_Fight_1on1_No-Precipitation-Light_Cam2232_h266_0003.mp4'
+  stream_path: 'data/s1p4c1.mp4'
+  no_zoom_update_frames_interval: 1
+  history_len: *history_len
+
+wpak_1:
+  modify_confidences_with_previous_detections: True
+  yolo_ann_class_ids:
+    human: 0
+    fire_and_smoke: -1
+
+multiple_cameras_results_aggregator:
+#  cameras_set_homography_transforms_dict_file_path: 'data/Scene1_cameras_set_homography_transforms_dict.json'
+  stream_paths:
+    camera_1: 'data/beginning_of_LS_Main_2..FinalImage.mp4'
+    camera_2: 'data/beginning_of_LS_Main_2..FinalImageMI_PP_SimCamera2.mp4'
+    camera_3: 'data/beginning_of_LS_Main_2..FinalImageMI_PP_SimCamera3.mp4'
+#    camera_1: 'data/beginning_of_s1p4c1.mp4'
+#    camera_2: 'data/beginning_of_s1p4c2.mp4'
+#    camera_3: 'data/beginning_of_s1p4c3.mp4'
+  cameras_set_homography_transforms_dict_file_path: 'data/road_bridge_cameras_set_homography_transforms_dict.json'
+  delta_t_1_in_milliseconds: 800
+  delta_t_2_in_milliseconds: 500
+  volume_weights_power: 0.0
+  average_power: 1
+  correspondence_distance_threshold: 0.4

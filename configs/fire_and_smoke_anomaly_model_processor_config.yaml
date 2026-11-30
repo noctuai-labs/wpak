@@ -1,0 +1,13 @@
+target_size: 224, 224
+backbone_name: efficient_net_b1
+model_kind: 'normal' # 'hrcam'; 'fpn'; 'normal'
+#model_weights_path: 'models_weights/fire_and_smoke_anomaly_model_weights/multi_label_efficient_net_b1_bst_loss_original_non_flares_no_halfs_bst_loss_for_soft_labels_phase_2_epoch_36_val_acc_0.9626.pt'
+#model_weights_path: 'models_weights/fire_and_smoke_anomaly_model_weights/efficient_net_b1_bst_loss_original_non_flares_and_anomaly_scene_with_zoomed_frames_train_size_224x224_normal_loader_epoch_33_val_acc_0.9626.pt'
+model_weights_path: 'models_weights/fire_and_smoke_anomaly_model_weights/model_pruned.pt'
+hrcam_or_fpn_model_features_names_list:
+  - '5.2.add'
+  - '7.3.add'
+  - '12'
+num_classes: 2
+threshold_cam_median_multiplier: 2.3
+minimal_close_look_size: 56

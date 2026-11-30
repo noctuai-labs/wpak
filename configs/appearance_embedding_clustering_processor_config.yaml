@@ -1,0 +1,4 @@
+embedding_model_weights_torch_pt_path: 'model_weights/appearance_embedding_clustering/embedding_mobilenetv2-wpak-docker-compatible.pt'  # Mobilenetv2 with cutout head and added AveragePooling
+clustering_model_sklearn_kmeans_pkl_path: 'model_weights/appearance_embedding_clustering/sklearn_kmenas_clusterer-wpak-docker-compatible.pkl' # sklearn KMeans pickled
+
+# Other parameters are fixed/ hardcoded

@@ -1,0 +1,7 @@
+/tests/data/
+!/tests/data/test_configs
+**/__pycache__
+data/
+.idea/
+model_weights/
+models_weights/
